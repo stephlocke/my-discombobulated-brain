@@ -29,10 +29,10 @@ Apply this agent whenever reviewing:
 - [ ] No unnecessary dependencies — every package in `package.json` is actually used by the build
 
 ### Hugo Version
-- [ ] Hugo version in `.github/workflows/deploy.yml` matches the version used locally (document the expected version in `README.md`)
+- [ ] Hugo version in `netlify.toml` (`HUGO_VERSION`) matches the version used locally (document the expected version in `README.md`)
 - [ ] Check the [Hugo releases page](https://github.com/gohugoio/hugo/releases) for newer releases
 - [ ] The `extended` variant is specified — required for the Hugo Pipes CSS processing used by this site
-- [ ] Hugo version in `deploy.yml` is pinned to a specific version (not `latest`) for reproducible builds
+- [ ] Hugo version in `netlify.toml` is pinned to a specific version (not `latest`) for reproducible builds
 
 ### CMS Dependencies
 - [ ] Sveltia CMS is loaded from a versioned URL in `static/admin/index.html` (not `@latest` which can introduce breaking changes unexpectedly)
@@ -43,14 +43,14 @@ Apply this agent whenever reviewing:
 
 ## GitHub Actions Workflow Health
 
-### `deploy.yml`
+### `validate-content.yml`
 - [ ] All `uses:` action references are pinned to a specific SHA or version tag (e.g. `actions/checkout@v4`, not `actions/checkout@main`)
-- [ ] `peaceiris/actions-hugo` is on its latest release
-- [ ] `actions/setup-node` is on its latest release
-- [ ] Node.js version in `deploy.yml` matches the version used locally (currently `v20`)
 - [ ] The workflow uses `permissions:` to limit the GitHub token scope to the minimum required
-- [ ] Build artifacts are uploaded with appropriate retention policies
 - [ ] The workflow succeeds on the current `main` branch
+
+### `netlify-daily-rebuild.yml`
+- [ ] The `NETLIFY_BUILD_HOOK_URL` secret is set and the manual run succeeds
+- [ ] The scheduled cron expression is correct and runs at a sensible time
 
 ### `weekly-review.yml`
 - [ ] The scheduled cron expression is correct and runs at a sensible time
@@ -94,9 +94,9 @@ Apply this agent whenever reviewing:
 - [ ] `node_modules/` is in `.gitignore` and never committed
 
 ### Hosting and Deployment
-- [ ] GitHub Pages deployment is via the `gh-pages` branch method (using `JamesIves/github-pages-deploy-action`), which is required to support PR previews via `pr-preview.yml`
+- [ ] The site is deployed by Netlify using `netlify.toml`, which also runs the event date validation and AVIF conversion scripts before `hugo`. Pull request previews are Netlify deploy previews
 - [ ] The `baseURL` in `config.toml` matches the actual deployed URL
-- [ ] The repository has a custom domain configured if applicable (check Pages settings)
+- [ ] The repository has a custom domain configured if applicable (check Netlify domain settings)
 
 ### Documentation Health
 - [ ] `README.md` reflects the current setup and technology versions

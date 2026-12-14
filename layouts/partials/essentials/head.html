@@ -10,7 +10,7 @@
 
 <!-- Search engine indexing: keep thin/utility pages (search, unused taxonomies) out of search results -->
 {{- $noindexKinds := slice "taxonomy" "term" -}}
-{{- if or (in $noindexKinds .Kind) (eq .Type "search") -}}
+{{- if or (in $noindexKinds .Kind) (eq .Type "search") (eq .Type "contact-thank-you") -}}
 <meta name="robots" content="noindex, follow">
 {{- end }}
 

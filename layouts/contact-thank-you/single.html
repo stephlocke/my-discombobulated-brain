@@ -1,0 +1,21 @@
+{{ define "main" }}
+{{- $form := hugo.Data.contact.contact_form -}}
+<article class="container py-12">
+  <div class="max-w-3xl mx-auto space-y-8">
+    {{ partial "components/form-notice" (dict "notice" $form.notice) }}
+
+    <header>
+      <h1 class="text-4xl md:text-5xl font-bold text-primary mb-4">{{ .Title }}</h1>
+    </header>
+
+    <div class="prose prose-base max-w-none md:prose-lg prose-p:leading-relaxed prose-p:text-off-black prose-a:text-primary prose-a:no-underline hover:prose-a:underline">
+      {{ with $form.reply_message }}<p>{{ . }}</p>{{ end }}
+      {{ .Content }}
+    </div>
+
+    <div>
+      {{ partial "components/button" (dict "type" "solid" "href" "/" "label" "Back to the home page") }}
+    </div>
+  </div>
+</article>
+{{ end }}

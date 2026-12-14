@@ -412,7 +412,7 @@ singletons:
         name: "contact_form"
         widget: "object"
         required: true
-        hint: "Settings for the contact form. Only used when Contact Page Format is 'Form'. The form is always submitted through Netlify."
+        hint: "Settings for the contact form. Only used when Contact Page Format is 'Form'. The form is always submitted through Netlify, then the visitor is sent to the thank-you page."
         fields:
           - label: "Form Name"
             name: "form_name"
@@ -421,12 +421,16 @@ singletons:
             required: true
             pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Use lowercase letters, numbers, and hyphens only (e.g. contact, general-enquiries) — no spaces or capital letters."]
             hint: "Identifies this form in your Netlify dashboard. Use a short lowercase name with no spaces (e.g. contact, enquiries)."
-          - label: "Success Redirect URL"
-            name: "success_url"
-            widget: "string"
+          - label: "Notice"
+            name: "notice"
+            widget: "text"
             required: false
-            pattern: ["^(/|https?://)", "Must be a relative path starting with / or a full URL starting with http:// or https://."]
-            hint: "Page to show after a successful submission (e.g. /thank-you). Leave blank to use Netlify's default confirmation page."
+            hint: "A short message shown at the top of the contact form page and the thank-you page, for example crisis support services. You can use **bold** text and [links](https://example.org). Leave blank to hide it."
+          - label: "Thank-You Reply Message"
+            name: "reply_message"
+            widget: "text"
+            required: true
+            hint: "Shown on the thank-you page after someone sends the form. Say how long they should expect to wait for a reply, for example 'We will reply within two working days.'"
       - label: "Contact Details"
         name: "contact"
         widget: "list"
@@ -635,6 +639,14 @@ collections:
           - { label: "Type", name: "type", widget: "hidden", default: "contact" }
           - *field_draft
           - *field_body
+      - name: "contact-thank-you"
+        label: "Contact Thank You"
+        file: "content/contact-thank-you.md"
+        fields:
+          - *field_title
+          - { label: "Type", name: "type", widget: "hidden", default: "contact-thank-you" }
+          - *field_draft
+          - { label: "Body", name: "body", widget: "markdown", required: false, hint: "Optional extra text shown below the reply message. The reply message itself is edited under Files > Contact." }
       - name: "search"
         label: "Search"
         file: "content/search.md"

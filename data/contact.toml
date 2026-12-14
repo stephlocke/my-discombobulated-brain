@@ -1,8 +1,9 @@
-contactFormat = "list"
+contactFormat = "form"
 
 [contact_form]
 form_name = "contact"
-success_url = ""
+notice = "If you are in crisis and need help now, call Samaritans free on **116 123** (24 hours a day), or text **SHOUT** to **85258**. In an emergency, call **999**."
+reply_message = "Thank you for your message. We will reply within two working days."
 
 [[contact]]
 name = "General Enquiries"

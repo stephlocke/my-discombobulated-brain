@@ -82,15 +82,24 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Read Hugo config
+      - name: Read Hugo version from netlify.toml
         id: hugo-config
-        run: python3 .github/scripts/read_hugo_config.py
+        run: |
+          python3 - <<'PY'
+          import os
+          import tomllib
+
+          with open("netlify.toml", "rb") as config_file:
+              version = tomllib.load(config_file)["build"]["environment"]["HUGO_VERSION"]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"version={version}\n")
+          PY
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: ${{ steps.hugo-config.outputs.version }}
-          extended: ${{ steps.hugo-config.outputs.extended }}
+          extended: true
 
       - name: Setup Node
         uses: actions/setup-node@v6

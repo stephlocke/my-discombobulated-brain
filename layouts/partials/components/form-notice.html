@@ -1,0 +1,9 @@
+{{- with .notice -}}
+{{- $borderWidth := "border-l-4" -}}
+{{- if eq (site.Params.style_rules.edges | default "round") "round" -}}
+{{- $borderWidth = "border-l-8" -}}
+{{- end -}}
+<aside aria-label="Support if you are in crisis" class="text-sm p-4 bg-primary/10 {{ $borderWidth }} border-primary text-off-black {{ partial "components/edge-rounding" (dict "shape" "card-compact") }} [&_a]:text-primary [&_a]:underline [&_p]:m-0">
+  {{ . | markdownify }}
+</aside>
+{{- end -}}

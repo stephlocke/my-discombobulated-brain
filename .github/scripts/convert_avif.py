@@ -8,10 +8,30 @@ the page(s) referencing it, rather than letting the build fail.
 """
 
 import pathlib
+import shutil
 import subprocess
 import sys
 
 CONTENT_DIR = pathlib.Path("content")
+
+
+def find_ffmpeg():
+    """Return the ffmpeg executable to use.
+
+    Netlify's build image does not include ffmpeg, so prefer the binary from the
+    ffmpeg-static npm package (installed by npm). Fall back to an ffmpeg on PATH.
+    """
+    for name in ("ffmpeg", "ffmpeg.exe"):
+        bundled = pathlib.Path("node_modules/ffmpeg-static") / name
+        if bundled.is_file():
+            return str(bundled)
+    system_ffmpeg = shutil.which("ffmpeg")
+    if system_ffmpeg:
+        return system_ffmpeg
+    raise SystemExit(
+        "ffmpeg not found. Run 'npm install' to install the ffmpeg-static package."
+    )
+
 
 avif_files = sorted({*CONTENT_DIR.rglob("*.avif"), *CONTENT_DIR.rglob("*.AVIF")})
 
@@ -19,6 +39,7 @@ if not avif_files:
     print("No .avif files found under content/ — nothing to convert.")
     sys.exit(0)
 
+ffmpeg = find_ffmpeg()
 markdown_files = list(CONTENT_DIR.rglob("*.md"))
 
 for avif_path in avif_files:
@@ -26,7 +47,7 @@ for avif_path in avif_files:
     print(f"Converting {avif_path} -> {webp_path}")
 
     result = subprocess.run(
-        ["ffmpeg", "-y", "-loglevel", "error", "-i", str(avif_path), str(webp_path)],
+        [ffmpeg, "-y", "-loglevel", "error", "-i", str(avif_path), str(webp_path)],
         capture_output=True,
         text=True,
         check=False,
