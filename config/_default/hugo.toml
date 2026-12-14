@@ -1,1 +1,6 @@
 baseURL = "https://my-discombobulated-brain.netlify.app/"
+
+# Allow templates to read the repository that Netlify is building, so the CMS
+# edits the repository this site is deployed from (see layouts/admin/single.cmsconfig.yml).
+[security.funcs]
+  getenv = ['^HUGO_', '^CI$', '^REPOSITORY_URL$']

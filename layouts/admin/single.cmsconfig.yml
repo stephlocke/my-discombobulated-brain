@@ -1,6 +1,17 @@
+{{- /* The CMS edits the GitHub repository this site was built from. Netlify sets
+       REPOSITORY_URL (https://github.com/owner/repo or git@github.com:owner/repo), so the
+       Netlify-hosted fork edits the fork. The original repository is hosted on GitHub Pages,
+       where REPOSITORY_URL is not set, so it uses the fallback below. The fallback is also
+       used for local builds. */ -}}
+{{- $cmsRepo := "stephlocke/my-discombobulated-brain" -}}
+{{- with getenv "REPOSITORY_URL" -}}
+{{- with findRESubmatch `github\.com[:/]+([^/]+/[^/]+?)(?:\.git)?/?$` . 1 -}}
+{{- $cmsRepo = index (index . 0) 1 -}}
+{{- end -}}
+{{- end -}}
 backend:
   name: github
-  repo: stephlocke/my-discombobulated-brain
+  repo: {{ $cmsRepo }}
   branch: main
   base_url: https://sveltia-cms-auth.accounts-9c9.workers.dev/
 

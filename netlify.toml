@@ -1,6 +1,14 @@
 [build]
-  command = "python3 .github/scripts/validate_event_dates.py && python3 .github/scripts/convert_avif.py && hugo --gc --minify"
+  command = "python3 .github/scripts/validate_event_dates.py && python3 .github/scripts/convert_avif.py && hugo --gc --minify -b \"$URL/\""
   publish = "public"
 
 [build.environment]
   HUGO_VERSION = "0.160.1"
+
+# Use the address of the site being built, so links and the CMS point at the right place.
+# $URL is the site's primary address. Previews and branch deploys have their own addresses.
+[context.deploy-preview]
+  command = "python3 .github/scripts/validate_event_dates.py && python3 .github/scripts/convert_avif.py && hugo --gc --minify -b \"$DEPLOY_PRIME_URL/\""
+
+[context.branch-deploy]
+  command = "python3 .github/scripts/validate_event_dates.py && python3 .github/scripts/convert_avif.py && hugo --gc --minify -b \"$DEPLOY_PRIME_URL/\""
