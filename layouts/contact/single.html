@@ -4,6 +4,9 @@
 
 <article class="container py-12">
   <div class="max-w-3xl mx-auto space-y-8">
+    {{- if eq $contactFormat "form" -}}
+    {{ partial "components/form-notice" (dict "notice" hugo.Data.contact.contact_form.notice) }}
+    {{- end -}}
     <header>
       <h1 class="text-4xl md:text-5xl font-bold text-primary mb-4">{{ .Title }}</h1>
     </header>
@@ -48,11 +51,14 @@
     </section>
     {{- else if eq $contactFormat "form" -}}
     {{- $formName := hugo.Data.contact.contact_form.form_name | default "contact" -}}
-    {{- $successUrl := hugo.Data.contact.contact_form.success_url | default "" -}}
+    {{- $thanks := site.GetPage "/contact-thank-you" -}}
+    {{- $action := "/contact-thank-you/" -}}
+    {{- with $thanks }}{{ $action = .RelPermalink }}{{ end -}}
+    {{- $fieldClass := printf "w-full min-h-11 border border-primary bg-body px-4 py-3 text-off-black focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-body %s" $cardRounding -}}
     <section aria-labelledby="contact-form-heading">
       <h2 id="contact-form-heading" class="text-2xl font-bold text-off-black mb-0">Send Us a Message</h2>
 
-      <form name="{{ $formName }}" method="POST" data-netlify="true" netlify-honeypot="bot-field"{{ with $successUrl }} action="{{ . }}"{{ end }} class="p-6 md:p-8 space-y-6 {{ $cardRounding }}">
+      <form name="{{ $formName }}" method="POST" action="{{ $action }}" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true" class="p-6 md:p-8 space-y-6 {{ $cardRounding }}">
         <input type="hidden" name="form-name" value="{{ $formName }}">
 
         <p class="hidden" aria-hidden="true">
@@ -60,27 +66,26 @@
           <input id="contact-bot-field" name="bot-field" tabindex="-1" autocomplete="off">
         </p>
 
+        <p class="text-sm text-off-black">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+
         <div>
           <label for="contact-name" class="block text-sm font-semibold text-off-black mb-2">Name <span aria-hidden="true">*</span></label>
-          <input id="contact-name" name="name" type="text" required autocomplete="name" class="w-full min-h-11 border border-primary bg-body px-4 py-3 text-off-black focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-body {{ $cardRounding }}">
+          <input id="contact-name" name="name" type="text" required minlength="2" maxlength="100" autocomplete="name" aria-required="true" class="{{ $fieldClass }}">
         </div>
 
         <div>
-          <label for="contact-email" class="block text-sm font-semibold text-off-black mb-2">Email <span aria-hidden="true">*</span></label>
-          <input id="contact-email" name="email" type="email" required autocomplete="email" class="w-full min-h-11 border border-primary bg-body px-4 py-3 text-off-black focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-body {{ $cardRounding }}">
-        </div>
-
-        <div>
-          <label for="contact-phone" class="block text-sm font-semibold text-off-black mb-2">Phone (optional)</label>
-          <input id="contact-phone" name="phone" type="tel" autocomplete="tel" class="w-full min-h-11 border border-primary bg-body px-4 py-3 text-off-black focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-body {{ $cardRounding }}">
+          <label for="contact-email" class="block text-sm font-semibold text-off-black mb-2">Email address <span aria-hidden="true">*</span></label>
+          <input id="contact-email" name="email" type="email" required maxlength="254" autocomplete="email" aria-required="true" class="{{ $fieldClass }}">
         </div>
 
         <div>
           <label for="contact-message" class="block text-sm font-semibold text-off-black mb-2">Message <span aria-hidden="true">*</span></label>
-          <textarea id="contact-message" name="message" rows="6" required class="w-full border border-primary bg-body px-4 py-3 text-off-black focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-body {{ $cardRounding }}"></textarea>
+          <textarea id="contact-message" name="message" rows="6" required minlength="10" maxlength="5000" aria-required="true" class="{{ $fieldClass }}"></textarea>
         </div>
 
-        {{ partial "components/button" (dict "element" "button" "buttonType" "submit" "type" "solid" "label" "Send message") }}
+        <div data-netlify-recaptcha="true"></div>
+
+        {{ partial "components/button" (dict "element" "button" "buttonType" "submit" "type" "solid" "label" "Send your message") }}
       </form>
     </section>
     {{- end -}}

@@ -118,7 +118,7 @@ If saving is blocked, check the field's hint text — it explains what format is
 
 - **Homepage** — hero text/image, section on/off toggles, and all the homepage CTAs, in one
   place.
-- **Pages** — About, Donate, Get Support, Contact, Search, Sitemap.
+- **Pages** — About, Donate, Get Support, Contact, Contact Thank You, Search, Sitemap.
 - **Sections** — the intro text shown at the top of `/blog`, `/events`, `/services`, etc.
 - **Blog / Events / Services / Worked With / Awards & Recognition** — the repeatable content
   types, each its own collection.
@@ -136,3 +136,14 @@ If saving is blocked, check the field's hint text — it explains what format is
   search settings, logo carousel scroll speed.
 - **Domain** (Files) — the site's real public web address. See the warning above before
   touching this.
+
+## Contact form
+
+Under Files > Contact, set Contact Page Format to "Form" to show the contact form. The form
+asks for name, email address and message, and is protected by a hidden spam trap and reCAPTCHA.
+After sending, visitors go to the Contact Thank You page. In the same Files > Contact section:
+
+- **Notice** is the short crisis-support message shown at the top of the form page and the
+  thank-you page. Leave it blank to hide it.
+- **Thank-You Reply Message** is the text shown on the thank-you page, including how long a
+  reply will take.

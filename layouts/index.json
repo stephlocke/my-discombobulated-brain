@@ -1,5 +1,5 @@
 {{- $entries := slice -}}
-{{- range .Site.RegularPages -}}
+{{- range where .Site.RegularPages "Type" "ne" "contact-thank-you" -}}
   {{- $entry := dict
     "title"   .Title
     "url"     .RelPermalink
