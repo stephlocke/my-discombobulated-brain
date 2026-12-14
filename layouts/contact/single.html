@@ -58,7 +58,7 @@
     <section aria-labelledby="contact-form-heading">
       <h2 id="contact-form-heading" class="text-2xl font-bold text-off-black mb-0">Send Us a Message</h2>
 
-      <form name="{{ $formName }}" method="POST" action="{{ $action }}" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true" class="p-6 md:p-8 space-y-6 {{ $cardRounding }}">
+      <form name="{{ $formName }}" netlify method="POST" action="{{ $action }}" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true" class="p-6 md:p-8 space-y-6 {{ $cardRounding }}">
         <input type="hidden" name="form-name" value="{{ $formName }}">
 
         <p class="hidden" aria-hidden="true">
